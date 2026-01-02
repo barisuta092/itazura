@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>IP表示</title>
+</head>
+<body>
+
+<p>
+  <font color="red"><font size="15">あなたの情報</font></font>
+</p>
+<p>
+  <font color="red"><font size="15">以下の情報は公開されています！！</font></font>
+</p>
+<a href="https://img.e-neta-houko.com/ssfkD4hu7qXraQVX.jpg">情報を保護したいですか？ここをクリックしてください！</a>
+
+<h2>接続情報</h2>
+
+<p>IPアドレス：<span id="ip">取得中...</span></p>
+<p>国：<span id="country">取得中...</span></p>
+<p>都道府県：<span id="region">取得中...</span></p>
+<p>市区町村：<span id="city">取得中...</span></p>
+
+<script>
+fetch("https://ipinfo.io/json")
+  .then(res => res.json())
+  .then(data => {
+    document.getElementById("ip").textContent = data.ip || "不明";
+    document.getElementById("country").textContent = data.country || "不明";
+    document.getElementById("region").textContent = data.region || "不明";
+    document.getElementById("city").textContent = data.city || "不明";
+  })
+  .catch(err => {
+    console.error(err);
+    document.getElementById("ip").textContent = "取得失敗";
+  });
+</script>
+
+
+<p>使用端末：<span id="device">判定中...</span></p>
+
+<script>
+const ua = navigator.userAgent;
+let device = "不明";
+
+if (ua.includes("Android")) {
+  // Android機種名を抽出（簡易）
+  const match = ua.match(/Android\s[\d.]+;\s([^;]+)\sBuild/);
+  if (match && match[1]) {
+    device = match[1];
+  } else {
+    device = "Android（機種名不明）";
+  }
+} else if (ua.includes("iPhone")) {
+  device = "iPhone";
+} else if (ua.includes("iPad")) {
+  device = "iPad";
+} else if (ua.includes("Windows")) {
+  device = "Windows PC";
+} else if (ua.includes("Mac OS")) {
+  device = "Mac";
+}
+
+document.getElementById("device").textContent = device;
+</script>
